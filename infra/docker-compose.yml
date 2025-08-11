@@ -1,0 +1,20 @@
+services:
+  api:
+    build: ./../backend
+    container_name: sat-ai-api
+    ports: ["8000:8000"]
+    volumes:
+      - ../backend:/app
+      - ../training:/training
+      - ../inference:/inference
+    environment: ["PYTHONUNBUFFERED=1"]
+
+  web:
+    image: node:20
+    container_name: sat-ai-web
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host"
+    ports: ["5173:5173"]
+    volumes:
+      - ../webapp:/app
+    depends_on: ["api"]
